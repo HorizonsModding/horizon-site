@@ -6,11 +6,11 @@
 <p>
     These are special mods that expand Minecraft beyond the 32bit integer limit. These 64bit and BigInteger mods let you teleport trillions of blocks away, visiting the native Java Edition farlands, and viewing where the farlands ended up after they got "patched" in beta 1.8.
     <br />
-    Do note: these mods are currently not actively being developed. For updates on new or wip world expansion mods, <a href="/discord">please join our discord</a>
     Please inform me if I do not have permission to upload any of these mods. This site should only contain the mods I am allowed to distribute.
     <a href="#biginteger">Click here to scroll to the BigInteger downloads section</a>
 </p>
-
+<h1>Notice</h1>
+<p>These mods are currently not actively being developed. For updates on new or wip world expansion mods, <a href="/discord">please join our discord</a></p>
 <h2>How to Install:</h2>
 <p>
     <a href="/wiki">See the wiki</a>
