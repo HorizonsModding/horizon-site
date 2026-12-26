@@ -15,7 +15,17 @@
     };
     const links = [['/', 'Home'], ['/downloads', 'Mods'], ['/wiki', 'Wiki'], ['/legacy', 'Legacy Support']];
     const image = new URL(logo, "https://solcraft.dev").href;
-    const alt = "Horizons Modding logo";
+    const alt = "Horizons Modding logo showing snowy hills on a winter morning";
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+        try {
+            localStorage.setItem('theme', root.dataset.theme);
+        } catch {
+            // The current page still switches when storage is disabled.
+        }
+    }
     $: path = $page.url.pathname;
     $: canonicalPath = path === '/downloads/expandedworlds' ? '/legacy/expandedworlds' : path;
     $: [name, description] = pages[canonicalPath] ?? ['Page not found', site];
@@ -46,13 +56,19 @@
 
 <header>
     <nav class="wrap" aria-label="Main">
-        <a class="brand" href="/"><img src={logo} alt="" width="60" height="60" />{site}</a>
+        <a class="brand" href="/"><img src={logo} alt="Snowy hills on a winter morning" width="60" height="60" />{site}</a>
         <div class="links">
             {#each links as [href, label]}
                 <a {href} aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}>{label}</a>
             {/each}
         </div>
-        <a class="discord" href="https://discord.gg/VjnuBAwdNZ">Discord</a>
+        <div class="tools">
+            <a class="discord" href="https://discord.gg/VjnuBAwdNZ">Discord</a>
+            <button class="theme-toggle" type="button" on:click={toggleTheme}>
+                <span class="to-night" title="Switch to night mode">Switch to night mode</span>
+                <span class="to-day" title="Switch to day mode">Switch to day mode</span>
+            </button>
+        </div>
     </nav>
 </header>
 <main class:article={path !== '/'}><slot /></main>

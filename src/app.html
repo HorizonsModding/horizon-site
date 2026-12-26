@@ -4,6 +4,14 @@
 
 <head>
     <meta charset="utf-8" />
+    <script>
+        // Apply the saved palette before the stylesheet paints.
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        document.documentElement.dataset.theme = theme === 'day' || theme === 'night'
+            ? theme
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+    </script>
     <link rel="stylesheet" href="/theme.css">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     %sveltekit.head%
