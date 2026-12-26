@@ -1,7 +1,3 @@
-<svelte:head>
-    <title>Horizons Modding | Wiki</title>
-</svelte:head>
-
 <h1>Wiki</h1>
 <h2>How to Install (Jarmods)</h2>
 <h3>For MultiMC-based launchers</h3>
@@ -29,23 +25,3 @@ says <code>"id": version</code> and change the version to what you named the fil
 Save everything and reopen your launcher.</p>
 
 <!-- TODO: Add images -->
-
-<style lang="scss">
-    h3::after {
-        display: inline;
-        content: ":";
-    }
-
-    p {
-        text-align: justify;
-    }
-
-    // TODO: Add buttons to copy the link to a section
-    // h1, h2, h3 {
-    //     &::before {
-    //         display: inline;
-    //         content: "# ";
-    //         opacity: 0.6;
-    //     }
-    // }
-</style>

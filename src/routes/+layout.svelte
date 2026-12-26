@@ -1,148 +1,74 @@
-<!-- Code that applies to every single page -->
-<!-- <slot /> is a placeholder, it gets replaced by the html of the page currently being viewed -->
-
 <script>
-    import "@material/web/iconbutton/outlined-icon-button";
-    import "@material/web/icon/icon";
+    import { page } from '$app/stores';
+    import { mods } from '$lib/mods';
 
-    let navShown = false;
+    const logo = '/logo.png';
+    const site = 'Horizons Modding';
+    const pages = {
+        '/': ['Home', 'Breaking Minecraft since 2020. Explore mods, downloads and installation guides from Horizons Modding.'],
+        '/downloads': ['Mods', 'Browse Minecraft Java Edition mods from Horizons Modding.'],
+        '/wiki': ['Wiki', 'How to install Minecraft jar mods with MultiMC, the official launcher and PojavLauncher.'],
+        '/legacy': ['Legacy Support', 'Find archived Minecraft mods for existing installations.'],
+        '/legacy/expandedworlds': ['World Expansion | Legacy Support', 'Archived 64-bit and BigInteger world generation mods. Development has stopped.'],
+        '/discord': ['Discord', 'Join the Horizons Modding community on Discord.'],
+        ...Object.fromEntries(mods.map(mod => [mod.path, [mod.title, mod.description]]))
+    };
+    const links = [['/', 'Home'], ['/downloads', 'Mods'], ['/wiki', 'Wiki'], ['/legacy', 'Legacy Support']];
+    const image = new URL(logo, "https://solcraft.dev").href;
+    const alt = "Horizons Modding logo showing snowy hills on a winter morning";
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
+        try {
+            localStorage.setItem('theme', root.dataset.theme);
+        } catch {
+            // The current page still switches when storage is disabled.
+        }
+    }
+    $: path = $page.url.pathname;
+    $: canonicalPath = path === '/downloads/expandedworlds' ? '/legacy/expandedworlds' : path;
+    $: [name, description] = pages[canonicalPath] ?? ['Page not found', site];
+    $: title = name === 'Home' ? site : name + ' | ' + site;
+    $: url = 'https://solcraft.dev' + canonicalPath;
 </script>
 
+<svelte:head>
+    <title>{title}</title>
+    <link rel="icon" href={logo} type="image/png" />
+    <link rel="canonical" href={url} />
+    <meta name="description" content={description} />
+    <meta property="og:site_name" content={site} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="480" />
+    <meta property="og:image:height" content="480" />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
+</svelte:head>
+
 <header>
-    <nav>
-        <a class="brand" href="/">Horizons Modding</a>
-        <!-- svelte-ignore a11y-click-events-have-key-events -->
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
-        <md-outlined-icon-button aria-label="Toggle navigation" on:click={() => (navShown = !navShown)}>
-            <!-- https://fonts.google.com/icons -->
-            <md-icon
-                ><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" /></svg
-                ></md-icon
-            >
-        </md-outlined-icon-button>
-        <ul class="links" class:shown={navShown}>
-            {#each [["/", "Home"], ["/downloads", "Mods"], ["/wiki", "Wiki"]] as [href, display]}
-                <li><a {href}>{display}</a></li>
+    <nav class="wrap" aria-label="Main">
+        <a class="brand" href="/"><img src={logo} alt="Snowy hills on a winter morning" width="60" height="60" />{site}</a>
+        <div class="links">
+            {#each links as [href, label]}
+                <a {href} aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}>{label}</a>
             {/each}
-        </ul>
+        </div>
+        <div class="tools">
+            <a class="discord" href="https://discord.gg/VjnuBAwdNZ">Discord</a>
+            <button class="theme-toggle" type="button" on:click={toggleTheme}>
+                <span class="to-night" title="Switch to night mode">Switch to night mode</span>
+                <span class="to-day" title="Switch to day mode">Switch to day mode</span>
+            </button>
+        </div>
     </nav>
 </header>
-<main><slot /></main>
-
-<style lang="scss">
-    // Code for the navbar
-    $space: 4ch;
-
-    header {
-        display: contents;
-    }
-
-    nav {
-        position: sticky;
-        top: 0px;
-        display: grid;
-        align-items: center;
-        column-gap: $space;
-        padding: 1ch 2ch;
-        background: var(--md-sys-color-surface-container-high);
-        min-height: 5svh;
-
-        grid-template: {
-            areas: "brand links .";
-            columns: auto auto 1fr;
-        }
-
-        * {
-            color: var(--md-sys-color-on-surface);
-        }
-
-        a {
-            text-decoration: none;
-
-            &:hover,
-            &:focus,
-            &:focus-within,
-            &:focus-visible {
-                color: var(--md-sys-color-on-surface-variant);
-            }
-        }
-
-        @each $area in ("brand", "menu", "links") {
-            :global(& .#{$area}) {
-                grid-area: unquote($area);
-            }
-        }
-    }
-
-    .brand {
-        font-weight: bolder;
-        font-size: 1.4rem;
-        grid-area: brand;
-    }
-
-    md-outlined-icon-button {
-        display: none;
-        justify-self: end;
-        grid-area: menu;
-    }
-
-    .links {
-        list-style-type: none;
-        display: flex;
-        padding: 0;
-        column-gap: $space;
-        grid-area: links;
-
-        li {
-            display: contents;
-        }
-    }
-
-    @media (max-width: 800px) {
-        nav {
-            grid-template: {
-                areas: "brand menu" "links links";
-                columns: 1fr auto;
-                rows: auto min-content;
-            }
-        }
-
-        md-outlined-icon-button {
-            display: revert-layer;
-        }
-
-        .links {
-            flex-direction: column;
-            row-gap: #{$space * 0.5};
-
-            &:not(.shown) {
-                display: none;
-            }
-        }
-    }
-
-    // Code for everything else
-    // :global() means the css applies to all elements in the output html instead of only applying to elements in this file
-    main {
-        padding: 2ch;
-    }
-
-    :global(code) {
-        background: var(--md-sys-color-surface-container-highest);
-        color: var(--md-sys-color-on-surface);
-        padding: 0 0.25ch;
-    }
-
-    :global(body) {
-        background: var(--md-sys-color-surface-container);
-        color: var(--md-sys-color-on-surface);
-    }
-
-    :global(a) {
-        color: var(--md-sys-color-primary);
-    }
-
-    :global(:where(ul, ol, li)) {
-        padding: revert;
-    }
-</style>
+<main class:article={path !== '/'}><slot /></main>

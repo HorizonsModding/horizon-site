@@ -1,15 +1,7 @@
-<!-- Main downloads page at /downloads -->
+<script>
+    import Mods from '$lib/Mods.svelte';
+</script>
 
-<svelte:head>
-    <title>Horizons Modding | Mod Downloads</title>
-</svelte:head>
-
-<h1>Horizons Modding Minecraft Mods</h1>
-<ul>
-    <li><a href="/downloads/expandedworlds">World Expansion (64bit and BigInteger Worldgen)</a></li>
-    <li><a href="/downloads/soltweaks">SolTweaks</a></li>
-    <li><a href="/downloads/fringelands_mod">Allam A's Fringelands</a></li>
-</ul>
-<p>
-    For any support, contact the Horizons Modding Team at <a href="https://discord.gg/VjnuBAwdNZ">our Discord server</a>
-</p>
+<h1>Mods</h1>
+<Mods />
+<p>Need help installing a mod? Visit the <a href="/wiki">wiki</a> or ask on <a href="/discord">Discord</a>.</p>
