@@ -1,8 +1,8 @@
 <script>
     import { page } from '$app/stores';
     import { mods } from '$lib/mods';
-    import logo from "../../logo.png";
 
+    const logo = '/logo.png';
     const site = 'Horizons Modding';
     const pages = {
         '/': ['Home', 'Breaking Minecraft since 2020. Explore mods, downloads and installation guides from Horizons Modding.'],
@@ -46,7 +46,7 @@
 
 <header>
     <nav class="wrap" aria-label="Main">
-        <a class="brand" href="/"><img src={logo} alt="" width="42" height="42" />{site}</a>
+        <a class="brand" href="/"><img src={logo} alt="" width="60" height="60" />{site}</a>
         <div class="links">
             {#each links as [href, label]}
                 <a {href} aria-current={path === href ? 'page' : path.startsWith(href + '/') ? 'location' : undefined}>{label}</a>
