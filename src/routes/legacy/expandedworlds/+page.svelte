@@ -5,8 +5,8 @@
 
 <a class="legacy" href="/legacy">Legacy support only</a>
 <h1>World Expansion</h1>
-<p>These archived mods expand Minecraft Java Edition beyond the 32-bit coordinate limit. Development has stopped. Use these builds for existing installations.</p>
-<p><a href="/wiki">Installation guide</a> · <a href="#biginteger">BigInteger downloads</a></p>
+<p>These archived mods expand Minecraft Java Edition beyond the 32-bit coordinate limit. Development has stopped. Use these builds for existing installations. These mods were made without AI.</p>
+<p><a href="/wiki">Installation guide</a></p>
 
 <h2>64-bit Worldgen</h2>
 <DownloadPicker versions={worldgen} let:minecraft>
