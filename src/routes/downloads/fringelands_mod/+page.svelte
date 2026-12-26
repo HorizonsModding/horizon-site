@@ -7,7 +7,7 @@
             { label: "v2 (Allam A)", href: "https://www.mediafire.com/file/40bwlr5neb31guz/FringeLands_b1_7_3_v2.zip/file" },
             { label: "v3 (Allam A)", href: "https://www.mediafire.com/file/pwjja89mnfcrmnk/FringeLands_b1_7_3_v3.zip/file" },
             { label: "v4 (Allam A)", href: "https://www.mediafire.com/file/kqv7qzu6wvvemuw/FringeLands_b1_7_3_v4.zip/file" },
-            { label: "v5 (Allam A)", href: "https://www.mediafire.com/file/mtjt7r7sw2q6div/FringeLands_b1_7_3_v5.zip/file" },
+            { label: "v5 (Allam A)", latest: true, href: "https://www.mediafire.com/file/mtjt7r7sw2q6div/FringeLands_b1_7_3_v5.zip/file" },
         ],
     };
 </script>
